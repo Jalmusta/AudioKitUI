@@ -12,7 +12,9 @@ public class WavetableModel: ObservableObject {
     public func updateNode(_ node: DynamicWaveformNode) {
         if node !== self.node {
             self.node = node
-            self.node!.setWaveformUpdateHandler(setFloats)
+            self.node!.setWaveformUpdateHandler { [weak self] floats in
+                self?.setFloats(floats: floats)
+            }
             floats = node.getWaveformValues()
         }
     }

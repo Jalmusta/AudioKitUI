@@ -137,8 +137,8 @@ class SpectrogramFlatModel: ObservableObject {
         // main thread and user while doing the work
         if node !== self.node {
             self.node = node
-            nodeTap = FFTTap(node, bufferSize: nodeMetaData.fftSize * 2, callbackQueue: .global()) { fftData in
-                self.pushData(fftData)
+            nodeTap = FFTTap(node, bufferSize: nodeMetaData.fftSize * 2, callbackQueue: .global()) { [weak self] fftData in
+                self?.pushData(fftData)
             }
             // normalization would mean that on each slice, the loudest would have 
             // amplitude 1.0, independent of what has happened before. 

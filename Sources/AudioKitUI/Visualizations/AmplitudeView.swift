@@ -25,8 +25,8 @@ class AmplitudeModel: ObservableObject {
               stereoMode: stereoMode,
               analysisMode: analysisMode,
               callbackQueue: .main
-            ) { amp in
-                self.pushData(amp)
+            ) { [weak self] amp in
+                self?.pushData(amp)
             }
             nodeTap.start()
         }
